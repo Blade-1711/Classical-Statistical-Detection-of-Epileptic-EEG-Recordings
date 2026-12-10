@@ -1,0 +1,33 @@
+EEG EXTREME-VALUE INVESTIGATION SUMMARY
+========================================================================
+
+Feature files found: 199
+Files that could not be processed: 0
+Robust-z threshold: 6.0
+Positive features are log10-transformed before robust scoring.
+Scores are calculated separately for each recording and channel.
+
+CANDIDATE SUMMARY
+------------------------------------------------------------------------
+Candidate epoch-channel rows: 58625
+Recordings containing candidates: 198
+
+[healthy]
+Recordings processed: 99
+Candidate epoch-channel rows: 10917
+Recordings with at least one candidate: 99
+Maximum robust z-score: 43.497
+
+[epileptic]
+Recordings processed: 100
+Candidate epoch-channel rows: 47708
+Recordings with at least one candidate: 99
+Maximum robust z-score: 122.613
+
+INTERPRETATION
+------------------------------------------------------------------------
+A candidate is an epoch-channel observation whose robust z-score for at least one selected feature is at least the configured threshold. The score is calculated relative to the same channel within the same recording. This is a screening rule, not a clinical threshold and not proof of artifact or seizure activity.
+
+The top-observations file separately lists the largest raw values per group and feature. This can reveal recordings with generally high values even when those values are not unusual relative to their own recording baseline.
+
+Do not delete or clip candidates automatically. Inspect the corresponding epoch waveform, all channels, neighboring epochs, and annotations before deciding how to handle an observation.

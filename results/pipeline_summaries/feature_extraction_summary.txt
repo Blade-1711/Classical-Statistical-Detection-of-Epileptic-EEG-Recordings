@@ -1,0 +1,16 @@
+EEG FEATURE EXTRACTION SUMMARY
+============================================================
+Recordings processed successfully in this run: 199
+Existing outputs skipped: 0
+Failed recordings: 0
+Epochs processed in this run: 178059
+Epoch-channel rows generated in this run: 3383121
+
+Feature output:
+C:\Files\EEG_Project\Estimation and Detection\derived\epoch_features
+
+Log:
+C:\Files\EEG_Project\Estimation and Detection\results\feature_extraction_log.csv
+
+Note: SKIPPED_EXISTING means the output file already existed;
+it was not re-opened or re-validated by this script.

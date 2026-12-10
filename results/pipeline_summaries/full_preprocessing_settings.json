@@ -1,0 +1,13 @@
+{
+    "target_sampling_rate": 125,
+    "notch_frequency_base": 50,
+    "bandpass_low": 0.5,
+    "bandpass_high": 40.0,
+    "minimum_duration_seconds": 120,
+    "number_of_channels": 19,
+    "reference": "Common Average Reference",
+    "cropping": false,
+    "output_format": "single precision FIF",
+    "annotations_preserved": true,
+    "processing_date": "2026-11-05T01:08:05"
+}

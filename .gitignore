@@ -1,0 +1,38 @@
+# Raw and derived EEG data are never committed (size + data-use terms)
+data/
+derived/
+*.edf
+*.fif
+*.dat
+
+# Large or subject-level generated outputs
+results/report/*.csv.gz
+results/report/window_recording_features.csv
+results/report/figures/
+results/pdf_estimation/approach_A_channel_wise/
+results/pdf_estimation/approach_B_whole_recording/
+results/detector_analysis/
+results/eda_phase1_full/
+results/*.log
+results/*_log.csv
+results/epoch_*.csv
+results/annotations_all.csv
+results/annotation_*.csv
+results/extreme_value_*.csv
+results/feature_quality_by_*.csv
+results/channel_audit.csv
+results/mains_check.csv
+*.zip
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz
+report/build.log
+
+# Python / editors
+__pycache__/
+*.pyc
+.vscode/
+.ipynb_checkpoints/

@@ -1,0 +1,25 @@
+EEG EPOCH VALIDATION SUMMARY
+============================================================
+Validation date/time: 2026-11-11 16:44:34.915124
+Epoch directory: C:\Files\EEG_Project\Estimation and Detection\derived\07_epochs
+Successful recordings in segmentation log: 199
+Files passed: 199
+Files requiring checks: 0
+Files failed: 0
+
+Expected dimensions:
+  Sampling frequency: 125.0 Hz
+  Channels: 19
+  Samples per epoch: 1250
+  Duration per epoch: 10.0 s
+
+healthy: 99 PASS / 99 checked
+epileptic: 100 PASS / 100 checked
+
+Important annotation note:
+The source_annotation_count column reports annotations in the
+preprocessed Raw file. It does not prove that those annotations
+were transferred into the saved Epochs file. Annotation handling
+must be checked separately before annotation-based analyses.
+
+Detailed CSV: C:\Files\EEG_Project\Estimation and Detection\results\epoch_validation.csv

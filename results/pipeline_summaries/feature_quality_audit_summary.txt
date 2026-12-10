@@ -1,0 +1,72 @@
+EEG FEATURE-QUALITY AUDIT SUMMARY
+========================================================================
+
+Feature files found: 199
+Recordings PASS: 199
+Recordings CHECK: 0
+Files failed to read: 0
+Files with no numeric features: 0
+
+NUMERICAL VALIDITY
+------------------------------------------------------------------------
+Total feature values: 67,662,420
+Finite feature values: 67,662,420
+NaN values: 0
++Infinity values: 0
+-Infinity values: 0
+Finite percentage: 100.000000%
+
+RECORDING STRUCTURE
+------------------------------------------------------------------------
+No structural issues detected.
+
+GROUP-LEVEL FEATURE AUDIT
+------------------------------------------------------------------------
+
+[healthy]
+alpha_power_uV2: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+alpha_relative_power: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+beta_power_uV2: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+beta_relative_power: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+delta_power_uV2: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+delta_relative_power: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+excess_kurtosis: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+hjorth_complexity: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+hjorth_mobility: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+line_length_uV: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+mean_uV: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+peak_to_peak_uV: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+rms_uV: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+skewness: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+spectral_entropy: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+std_uV: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+theta_power_uV2: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+theta_relative_power: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+total_power_0p5_40_uV2: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+variance_uV2: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+
+[epileptic]
+alpha_power_uV2: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+alpha_relative_power: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+beta_power_uV2: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+beta_relative_power: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+delta_power_uV2: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+delta_relative_power: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+excess_kurtosis: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+hjorth_complexity: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+hjorth_mobility: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+line_length_uV: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+mean_uV: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+peak_to_peak_uV: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+rms_uV: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+skewness: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+spectral_entropy: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+std_uV: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+theta_power_uV2: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+theta_relative_power: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+total_power_0p5_40_uV2: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+variance_uV2: finite=100.0000%, NaN=0, +Inf=0, -Inf=0, constant recordings=0
+
+IMPORTANT INTERPRETATION NOTE
+------------------------------------------------------------------------
+Pooled feature statistics combine epoch-channel observations. They are intended for data-quality inspection only. Epochs from the same recording/patient are not independent, and longer recordings contribute more rows. Do not use pooled rows as independent samples for final statistical inference or detector validation. Later analysis must aggregate or model at recording/patient level and use patient-separated validation.

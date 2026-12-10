@@ -1,0 +1,15 @@
+Recording-Level Feature Aggregation Summary
+============================================
+Explicit feature count: 20
+Statistics per feature: 8
+Expected feature rows per recording: 380
+Successful: 199
+Failed: 0
+Combined rows: 75620
+Expected rows for 199 recordings: 75620
+Unique recordings: 199
+Unique channels: 19
+Unique features: 20
+Duplicate aggregation keys: 0
+Recordings with unexpected row counts: 0
+Combined output: C:\Files\EEG_Project\Estimation and Detection\derived\recording_features\recording_features_all.csv.gz

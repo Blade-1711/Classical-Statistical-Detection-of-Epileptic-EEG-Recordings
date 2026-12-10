@@ -1,0 +1,27 @@
+PDF ESTIMATION SUMMARY
+======================
+Input: derived\recording_features\recording_features_all.csv.gz
+Output: results\pdf_estimation
+Recordings by class: {'epileptic': 100, 'healthy': 99}
+Channels: 19
+Features: 20
+Recording summary statistics: mean, std, median, iqr, q90, q95, min, max
+
+Approach B: median, mean, and 10% trimmed mean across channels.
+Approach A: channel-specific distributions.
+PDFs were fitted separately for healthy and epileptic classes.
+Candidate families were selected by support and feature/statistic type.
+Parametric family selection uses minimum BIC within each class.
+KDE is included as a non-parametric visual reference; it has no AIC/BIC here.
+
+IMPORTANT LIMITATIONS:
+- This stage does not select test statistics or thresholds.
+- This stage does not calculate likelihood ratios, ROC/AUC, or detector performance.
+- No channel likelihood ratios are multiplied.
+- The eight summaries and 20 features are not treated as independent evidence.
+- BIC is an in-sample model-selection criterion, not proof of a correct model.
+- goodness_of_fit.csv reports descriptive KS distances only; no ordinary
+  KS p-values are reported because parameters were fitted on these data.
+- Fits use the supplied full recording table. Before inferential testing or
+  performance evaluation, PDFs must be refit using only the designated
+  training portion of the user's existing validation split.
