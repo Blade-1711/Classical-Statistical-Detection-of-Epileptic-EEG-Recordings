@@ -1,5 +1,5 @@
-\documentclass[10pt,twocolumn]{article}
-\usepackage[a4paper,margin=1.8cm,columnsep=0.65cm]{geometry}
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext,newtxmath}
 \usepackage{amsmath}
@@ -8,42 +8,35 @@
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{xcolor}
-\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
-\usepackage[compact]{titlesec}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
 \usepackage{url}
+\usepackage[hidelinks]{hyperref}
 
-\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
-\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.5em}{}
-\titlespacing*{\section}{0pt}{8pt}{3pt}
-\titlespacing*{\subsection}{0pt}{6pt}{2pt}
-\setlist{nosep,leftmargin=*}
-\setlength{\parskip}{2pt}
 \renewcommand{\arraystretch}{1.08}
 \newcommand{\PD}{P_{D}}
 \newcommand{\PFA}{P_{FA}}
 
 \begin{document}
 
-\twocolumn[{
-\begin{@twocolumnfalse}
-\begin{center}
-{\LARGE\bfseries Classical Statistical Detection of Epileptic EEG Recordings:\\[2pt]
-Likelihood-Ratio Tests, Held-Out Validation and Confound Analysis}\\[8pt]
-{\large Vikrant Singh (B24296)}\\[2pt]
-EE-531 Estimation and Detection Theory, Indian Institute of Technology Mandi \,$\cdot$\, Instructor: Dr.\ Siddharth Panwar \,$\cdot$\, December 10, 2026\\[2pt]
-\small b24296@students.iitmandi.ac.in \,$\cdot$\, Code: \url{https://github.com/Blade-1711/Classical-Statistical-Detection-of-Epileptic-EEG-Recordings}
-\end{center}
-\vspace{-2pt}
-\begin{abstract}
-\noindent I built a fully classical detector that decides whether a whole EEG recording comes from the healthy or the epileptic group of a 199-recording clinical dataset (99 healthy, 100 epileptic). I cleaned every recording (19 common channels, 50 Hz notch, 0.5--40 Hz band-pass, average reference, 125 Hz), cut it into 178{,}059 ten-second epochs, computed 20 time- and frequency-domain features per epoch and channel, and summarised each recording by one number per feature--statistic pair. For each candidate statistic I estimated the healthy and epileptic probability density functions (PDFs) by maximum likelihood, chose the family by BIC, and applied a likelihood-ratio (LR) test with simple, Bayesian minimum-risk and Neyman--Pearson thresholds. My chosen detector uses the 90th percentile of theta-band power. With equal priors and costs $C_{FP}=0.5$, $C_{FN}=1$ ($\eta=0.5$) it gives $\PD=0.71$ and $\PFA=0.27$ on the fitting data (AUC 0.768, 95\% bootstrap CI 0.70--0.83). Because the PDFs were fitted on the same recordings, I re-ran the whole procedure with 20 repeats of stratified 5-fold cross-validation. On held-out recordings the AUC is 0.756 (range 0.739--0.767 over repeats), and 0.748 when the statistic itself is also chosen inside each training fold. I then tested two confounds that I had found in the data: sampling rate (equipment) and recording length. Restricting to 125 Hz recordings and to the same 1--21 min window for everyone lowers the held-out AUC to 0.710 but does not remove the effect. 111 of 160 statistics differ between groups after false-discovery-rate correction, but most are near-copies of signal amplitude or power. The detector shows a real but moderate group difference. It is a study of detection theory on real data, not a clinical tool.
-\end{abstract}
-\vspace{6pt}
-\end{@twocolumnfalse}
-}]
+\title{Classical Statistical Detection of Epileptic EEG Recordings: Likelihood-Ratio Tests, Held-Out Validation and Confound Analysis}
 
-\section{Introduction}
+\author{\IEEEauthorblockN{Vikrant Singh (B24296)}
+\IEEEauthorblockA{\textit{EE-531 Estimation and Detection Theory} \\
+\textit{Indian Institute of Technology Mandi}, Mandi, India \\
+Instructor: Dr.\ Siddharth Panwar \\
+b24296@students.iitmandi.ac.in \\
+Code: \url{https://github.com/Blade-1711/Classical-Statistical-Detection-of-Epileptic-EEG-Recordings}}}
+
+\maketitle
+
+\begin{abstract}
+I built a fully classical detector that decides whether a whole EEG recording comes from the healthy or the epileptic group of a 199-recording clinical dataset (99 healthy, 100 epileptic). I cleaned every recording (19 common channels, 50 Hz notch, 0.5--40 Hz band-pass, average reference, 125 Hz), cut it into 178{,}059 ten-second epochs, computed 20 time- and frequency-domain features per epoch and channel, and summarised each recording by one number per feature--statistic pair. For each candidate statistic I estimated the healthy and epileptic probability density functions (PDFs) by maximum likelihood, chose the family by BIC, and applied a likelihood-ratio (LR) test with simple, Bayesian minimum-risk and Neyman--Pearson thresholds. My chosen detector uses the 90th percentile of theta-band power. With equal priors and costs $C_{FP}=0.5$, $C_{FN}=1$ ($\eta=0.5$) it gives $\PD=0.71$ and $\PFA=0.27$ on the fitting data (AUC 0.768, 95\% bootstrap CI 0.70--0.83). Because the PDFs were fitted on the same recordings, I re-ran the whole procedure with 20 repeats of stratified 5-fold cross-validation. On held-out recordings the AUC is 0.756 (range 0.739--0.767 over repeats), and 0.748 when the statistic itself is also chosen inside each training fold. I then tested two confounds that I had found in the data: sampling rate (equipment) and recording length. Restricting to 125 Hz recordings and to the same 1--21 min window for everyone lowers the held-out AUC to 0.710 but does not remove the effect. 111 of 160 statistics differ between groups after false-discovery-rate correction, but most are near-copies of signal amplitude or power. The detector shows a real but moderate group difference. It is a study of detection theory on real data, not a clinical tool.
+\end{abstract}
+
+\begin{IEEEkeywords}
+EEG, epilepsy, likelihood-ratio test, Neyman--Pearson detection, Bayesian minimum risk, maximum-likelihood estimation, cross-validation, confound analysis
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
 An electroencephalogram (EEG) records the brain's electrical activity from electrodes on the scalp. Doctors read EEGs visually to support a diagnosis of epilepsy. In this project I ask a simpler, statistical question: \emph{if I only look at the statistics of a whole recording, can I tell which group it came from?} I answer it with the tools of estimation and detection theory \cite{vantrees,kay,poor}: estimate a probability model for each group, then apply the likelihood-ratio test.
 
 The two hypotheses are
@@ -62,7 +55,7 @@ This is \emph{not} seizure detection. I do not have reliable seizure start and e
 \item checks for two confounds (sampling rate and recording length) that I found while auditing the data.
 \end{enumerate}
 
-\section{Dataset and cohort}
+\section{Dataset and Cohort}\label{sec:data}
 The dataset has 200 EDF recordings, 100 per group, from one centre. Each recording comes from a different person. One healthy file is only 2\,s long, so I excluded it, leaving \textbf{99 healthy and 100 epileptic recordings}. All 200 files contain the 19 channels of the 10--20 system \cite{jasper}:
 Fp1, Fp2, F3, F4, F7, F8, Fz, C3, C4, Cz, P3, P4, Pz, O1, O2, T3, T4, T5, T6.
 I mapped newer names to older ones (T7$\to$T3, T8$\to$T4, P7$\to$T5, P8$\to$T6) and dropped non-EEG channels (SpO$_2$, pulse and similar).
@@ -81,7 +74,7 @@ The annotations also differ. Clinical findings (spikes, sharp waves) are marked 
 \label{fig:cohort}
 \end{figure}
 
-\section{Preprocessing}
+\section{Preprocessing}\label{sec:prep}
 I applied the same steps to every recording and never changed the original EDF files:
 \begin{enumerate}
 \item Read the 19 common channels (MNE-Python \cite{mne}) and set standard 10--20 positions.
@@ -110,8 +103,8 @@ I kept the full length of every recording. Fig.~\ref{fig:traces} shows one healt
 \label{fig:traces}
 \end{figure*}
 
-\section{Epochs and features}
-\subsection{Epochs and quality flags}
+\section{Epochs and Features}\label{sec:feat}
+\subsection{Epochs and Quality Flags}
 I cut each recording into non-overlapping 10\,s epochs ($N=125\times10=1250$ samples per channel). An incomplete last piece is not used. This gives \textbf{178{,}059 epochs} (25{,}228 healthy, 152{,}831 epileptic); the imbalance comes from the long epileptic recordings. A separate script checked every epoch file for the right rate, channel count, length and finite values, and all 199 passed. I flagged an epoch as high-amplitude when its largest channel peak-to-peak value exceeded five times that recording's median (5.3\% of healthy and 9.0\% of epileptic epochs). I did \emph{not} delete flagged epochs, because large waves can be genuine epileptiform activity rather than artefact.
 
 \subsection{Features}
@@ -144,14 +137,14 @@ Fig.~\ref{fig:psd} shows the PSD of both groups over the same 1--21\,min window.
 \label{fig:psd}
 \end{figure*}
 
-\section{From epochs to one number per recording}
+\section{From Epochs to One Number per Recording}\label{sec:agg}
 The decision is made per recording, so each recording must count once. Epochs from the same recording are strongly dependent, and treating 178{,}059 epochs as independent samples would make every test look far too confident. For recording $r$, channel $c$ and feature $X$, I first summarise the epoch sequence with one of eight statistics $S$ (mean, standard deviation, median, IQR, 90th and 95th percentile, minimum, maximum), then take the median over the 19 channels:
 \begin{equation}
 T_r=\operatorname*{median}_{c=1,\dots,19}\;S\big(X_{r,c,1},\dots,X_{r,c,K_r}\big).
 \end{equation}
 This gives $20\times8=160$ candidate statistics, each with 99 healthy and 100 epileptic values. For example, theta-power q90 is the 90th percentile of the epoch theta power in each channel, followed by the median over channels.
 
-\section{Statistical comparison of the groups}
+\section{Statistical Comparison of the Groups}\label{sec:stats}
 Most statistics are skewed and not Gaussian, so I used the Mann--Whitney $U$ test \cite{mannwhitney} as the main test. Its normalised form is the AUC,
 \begin{equation}
 \mathrm{AUC}=\frac{U}{n_0n_1}=\Pr\big(T^{(1)}>T^{(0)}\big),
@@ -197,7 +190,7 @@ Rel.\ $\alpha$ power median$^{*}$ & 0.191 & 0.130 & 0.337 & $-0.62$\\
 \label{fig:corr}
 \end{figure}
 
-\section{Estimating the class-conditional PDFs}
+\section{Estimating the Class-Conditional PDFs}\label{sec:pdf}
 For a chosen statistic $T$, the detector needs the two densities
 \begin{equation}
 f_0(t)=p(t\mid H_0),\qquad f_1(t)=p(t\mid H_1).
@@ -259,8 +252,8 @@ Statistic & Class & Family & Parameters & $\mu$ & $\sigma^2$ & KS & AIC & BIC\\
 \label{fig:pdf}
 \end{figure*}
 
-\section{Detection theory}
-\subsection{Likelihood-ratio test}
+\section{Detection Theory}\label{sec:det}
+\subsection{Likelihood-Ratio Test}
 For an observed value $t$ I compute
 \begin{equation}
 \Lambda(t)=\frac{f_1(t)}{f_0(t)}\;\mathop{\gtrless}_{H_0}^{H_1}\;\eta .
@@ -276,7 +269,7 @@ Three ways of choosing $\eta$ lead to the same test with different thresholds \c
 
 \textbf{Neyman--Pearson} \cite{neyman}: maximise $\PD$ subject to $\PFA\le\alpha$. With the Lagrangian $J=\PD-\lambda(\PFA-\alpha)=\int_{R_1}[f_1(t)-\lambda f_0(t)]\,dt+\lambda\alpha$, $J$ is largest when the decision region $R_1$ contains exactly the points where $f_1>\lambda f_0$. That is again an LR test, with $\eta=\lambda$ set so that $\PFA=\alpha$. I used $\alpha=0.10$ and set $\eta$ from the training healthy recordings.
 
-\subsection{The decision region is two-sided}
+\subsection{The Decision Region Is Two-Sided}\label{sec:twosided}
 For two lognormals, with $u=\ln t$, $\mu_i=\ln(\text{scale}_i)$ and $\sigma_i=s_i$, the $1/t$ factors cancel and
 \begin{equation}
 \ln\Lambda(t)=\ln\frac{\sigma_0}{\sigma_1}-\frac{(u-\mu_1)^2}{2\sigma_1^2}+\frac{(u-\mu_0)^2}{2\sigma_0^2}.
@@ -287,7 +280,7 @@ This is a quadratic in $\ln t$ that opens upwards, because $\sigma_1>\sigma_0$. 
 \end{equation}
 Most epileptic recordings are caught by the upper tail. The lower tail exists only because the epileptic PDF is wider: unusually \emph{low} theta power is also more likely under $H_1$. Seven recordings fall below 3.39 (5 healthy, 2 epileptic), so this tail costs 5 false alarms and gains 2 detections. A plain one-sided threshold on $T$ would not show this behaviour. It comes directly from the fitted PDFs.
 
-\subsection{Experimental configurations}
+\subsection{Experimental Configurations}
 I studied five prior-cost settings (Table~\ref{tab:runs}), with $C_{FN}=1$ throughout. The priors are assumptions about a target population, not disease prevalence.
 
 \begin{table}[t]
@@ -308,7 +301,7 @@ R5 & 0.90 & 1 & 0.5 & 0.5 & 0.90\\
 \end{tabular}
 \end{table}
 
-\section{Evaluation protocol}
+\section{Evaluation Protocol}\label{sec:eval}
 With $TP,FN$ for epileptic and $TN,FP$ for healthy recordings, I report
 \begin{gather}
 \PD=\tfrac{TP}{TP+FN},\quad \PFA=\tfrac{FP}{FP+TN},\quad \mathrm{Spec}=1-\PFA,\\
@@ -324,8 +317,8 @@ together with the ROC curve and its AUC \cite{fawcett}. $\overline{C}_{\mathrm{e
 
 \textbf{Uncertainty.} For in-sample results I give a 2000-sample stratified bootstrap CI for the AUC \cite{efron} and Wilson intervals for $\PD$ and $\PFA$ \cite{wilson}. The range over cross-validation repeats shows only how much the result depends on the random split. The sampling uncertainty from having 199 recordings is larger, about $\pm0.065$ in AUC.
 
-\section{Results}
-\subsection{In-sample detector library}
+\section{Results}\label{sec:results}
+\subsection{In-Sample Detector Library}
 Each run of my detector script evaluates all 160 statistics with both rules. In the full R2 run, 27 of the 160 statistics reach an in-sample AUC above 0.7. Table~\ref{tab:fullrun} lists the ten best, ranked by AUC. Theta-power summaries take four of the first six places, followed by amplitude statistics, and the best amplitude-free statistic (relative theta max) has a high $\PD$ but a low specificity at $\eta=0.5$.
 
 Table~\ref{tab:cands} lists the 16 detector configurations I selected from the five runs, and Fig.~\ref{fig:gallery} shows their original ROC curves. Statistics that share a feature summary share the same ROC curve, and only the operating point moves. Fig.~\ref{fig:sweep} shows how $\PD$ and $\PFA$ change with $\eta$ for theta-power q90. The runs with prior $P(H_0)=0.9$ (R1, R3, R4) push $\eta$ above 4 and give low false-alarm rates but miss most epileptic recordings.
@@ -396,7 +389,7 @@ Total power IQR & 69/31/62/37 & 0.69 & 0.626 & 0.738\\
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.95\columnwidth]{figures/fig_threshold_sweep.pdf}
-\caption{$\PD$ and $\PFA$ of the theta-power q90 LR detector as the threshold $\eta$ changes (in-sample). Vertical lines: minimum-risk thresholds of runs R1--R5; dotted line: simple LR ($\eta=1$). Below $\eta\approx0.32$ every recording is called epileptic (Sec.~8.2).}
+\caption{$\PD$ and $\PFA$ of the theta-power q90 LR detector as the threshold $\eta$ changes (in-sample). Vertical lines: minimum-risk thresholds of runs R1--R5; dotted line: simple LR ($\eta=1$). Below $\eta\approx0.32$ every recording is called epileptic (Section~\ref{sec:twosided}).}
 \label{fig:sweep}
 \end{figure}
 
@@ -418,7 +411,7 @@ Brackets are 95\% Wilson (for $\PD$, $\PFA$) and bootstrap (AUC) intervals. Fig.
 \end{figure}
 The simple LR rule ($\eta=1$) on the same statistic is more conservative: 53/47/87/12, with $\PD=0.53$ and $\PFA=0.12$.
 
-\subsection{Held-out results}
+\subsection{Held-Out Results}
 Table~\ref{tab:cv} and Figs.~\ref{fig:roc}--\ref{fig:cm} give the main result of this report. When I re-fit the PDFs without the test recordings, the AUC of theta-power q90 drops only slightly, from 0.768 to \textbf{0.756}. The minimum-risk operating point is almost unchanged ($\PD=0.70$, $\PFA=0.29$). When I also let each training fold choose the statistic out of 160, the AUC is \textbf{0.748}. In 87 of 100 folds the choice was theta-power IQR, and in another 10 it was a different theta-power summary, so the selection is stable. The small gap between in-sample and held-out results means that my PDFs are not over-fitted. The fitted models are simple (2--3 parameters per class), and that helps.
 
 The Neyman--Pearson rule kept its promise on held-out data ($\PFA=0.11$ for a 0.10 target) and gave $\PD=0.48$. Amplitude-free statistics are clearly weaker (AUC 0.59--0.67). For them the fitted LR rarely drops below 0.5, so the R2 minimum-risk rule labels almost every recording epileptic ($\PFA$ up to 1.0). A cost-based threshold is only useful when the feature separates the classes well enough.
@@ -461,8 +454,8 @@ Spectral entropy$^{*}$ & 0.595 [0.580, 0.613] & 1.00 / 1.00 & 0.20 / 0.11\\
 \label{fig:cm}
 \end{figure}
 
-\subsection{Confound analysis}
-Cross-validation tells me whether the PDFs generalise to new recordings from \emph{the same kind of data}. It cannot tell me whether the detector responds to epilepsy or to something that travels with the label. I therefore tested the two confounds from Section~2 (Table~\ref{tab:conf}, Fig.~\ref{fig:conf}).
+\subsection{Confound Analysis}
+Cross-validation tells me whether the PDFs generalise to new recordings from \emph{the same kind of data}. It cannot tell me whether the detector responds to epilepsy or to something that travels with the label. I therefore tested the two confounds from Section~\ref{sec:data} (Table~\ref{tab:conf}, Fig.~\ref{fig:conf}).
 
 \textbf{Sampling rate.} The 256\,Hz and 500\,Hz files, nearly all epileptic, have very high theta power (Fig.~\ref{fig:conf}, left). Using only the 144 recordings made at 125\,Hz (86 healthy, 58 epileptic), the held-out AUC is 0.734. The effect is still present within one recording setting.
 
@@ -496,8 +489,8 @@ All, 1--21 min window & 99/100 & 0.742 & 0.730 & 86/160\\
 \label{fig:conf}
 \end{figure*}
 
-\section{Discussion}
-\textbf{What the detector finds.} The clearest and most stable group difference in this dataset is higher slow-wave power, theta (4--8\,Hz) and delta, in the epileptic group. It holds in absolute power, in relative power, after re-fitting on held-out folds, within one sampling rate and within one fixed time window. Increased slow activity is a well-known EEG finding in many people with epilepsy, so the direction is plausible. Drowsiness, medication and age can also raise theta power, and I could not control for these (Section~12).
+\section{Discussion}\label{sec:disc}
+\textbf{What the detector finds.} The clearest and most stable group difference in this dataset is higher slow-wave power, theta (4--8\,Hz) and delta, in the epileptic group. It holds in absolute power, in relative power, after re-fitting on held-out folds, within one sampling rate and within one fixed time window. Increased slow activity is a well-known EEG finding in many people with epilepsy, so the direction is plausible. Drowsiness, medication and age can also raise theta power, and I could not control for these (Section~\ref{sec:lim}).
 
 \textbf{Why the numbers are moderate.} The two class PDFs overlap strongly (Fig.~\ref{fig:pdf}). The LR test is the optimal rule \emph{for the given densities}, but no threshold can separate distributions that overlap this much. An AUC of about 0.75 means that in one out of four random healthy--epileptic pairs, the healthy recording has the higher theta power.
 
@@ -507,7 +500,7 @@ All, 1--21 min window & 99/100 & 0.742 & 0.730 & 86/160\\
 
 \textbf{Univariate by design.} I tested one statistic at a time. Because the top statistics are so strongly correlated (Fig.~\ref{fig:corr}), simply multiplying their likelihood ratios as if they were independent would count the same evidence many times. A joint model with a full covariance would be needed to combine them.
 
-\section{Limitations}
+\section{Limitations}\label{sec:lim}
 \begin{enumerate}
 \item \textbf{Small sample.} The unit of analysis is the recording: 99 and 100 recordings, not 178{,}059 epochs. The sampling uncertainty in AUC is about $\pm0.065$.
 \item \textbf{No external test set.} Cross-validation re-uses the same 199 recordings. A truly independent test would need a new set of patients, ideally from another centre.
@@ -518,15 +511,13 @@ All, 1--21 min window & 99/100 & 0.742 & 0.730 & 86/160\\
 \item \textbf{Scope.} This is group discrimination on one dataset. It is not seizure detection, localisation or a clinical diagnostic test.
 \end{enumerate}
 
-\section{Conclusion}
+\section{Conclusion}\label{sec:concl}
 I built a transparent, fully classical detector for whole EEG recordings: preprocessing, epoch features, recording-level statistics, maximum-likelihood class PDFs and likelihood-ratio tests with Bayes and Neyman--Pearson thresholds. My final detector, the 90th percentile of theta-band power with a minimum-risk threshold $\eta=0.5$, reached $\PD=0.71$ at $\PFA=0.27$ (AUC 0.768) on the fitting data and kept an AUC of 0.756 on held-out recordings (0.748 with nested selection). The effect survives restriction to one sampling rate and one fixed time window (held-out AUC 0.71--0.74). So the group difference is real for this dataset but moderate, and it is partly inflated by equipment and recording length. Useful next steps are an external test set, age- and state-matched groups, artefact rejection, and a multivariate LR test that models the correlation between features.
 
-\section*{Reproducibility}
-\small
+\section*{Appendix: Reproducibility}
 Python 3.10.22, NumPy 2.2.5, SciPy 1.15.3, pandas 2.3.3, MNE-Python 1.12.1, scikit-learn 1.7.1 (used only for ROC/AUC bookkeeping), Matplotlib 3.10.9. The pipeline runs in this order: \texttt{preprocess\_v2}, \texttt{epoch}, \texttt{validate\_epochs}, \texttt{extract\_features}, \texttt{aggregate\_features}, \texttt{pdf\_estimation}, \texttt{detector\_analysis}. The report analyses (fixed window, PSD and figures, group tests, cross-validation and confounds) are in \texttt{scripts/report/r01}--\texttt{r03}. Random seeds: 2026 for the cross-validation splits and 1 for the bootstrap. The raw EEG is not redistributed. All code and the curated numerical results are in the repository linked on the title page.
 
-\normalsize
-\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+\begin{thebibliography}{00}
 \bibitem{vantrees} H. L. Van Trees, \emph{Detection, Estimation, and Modulation Theory, Part I}. Wiley, 1968.
 \bibitem{kay} S. M. Kay, \emph{Fundamentals of Statistical Signal Processing, Vol.\ II: Detection Theory}. Prentice Hall, 1998.
 \bibitem{poor} H. V. Poor, \emph{An Introduction to Signal Detection and Estimation}, 2nd ed. Springer, 1994.
@@ -534,7 +525,7 @@ Python 3.10.22, NumPy 2.2.5, SciPy 1.15.3, pandas 2.3.3, MNE-Python 1.12.1, scik
 \bibitem{jasper} H. H. Jasper, ``The ten-twenty electrode system of the International Federation,'' \emph{Electroencephalogr.\ Clin.\ Neurophysiol.}, vol.~10, pp.~371--375, 1958.
 \bibitem{welch} P. D. Welch, ``The use of fast Fourier transform for the estimation of power spectra,'' \emph{IEEE Trans.\ Audio Electroacoust.}, vol.~15, no.~2, pp.~70--73, 1967.
 \bibitem{hjorth} B. Hjorth, ``EEG analysis based on time domain properties,'' \emph{Electroencephalogr.\ Clin.\ Neurophysiol.}, vol.~29, no.~3, pp.~306--310, 1970.
-\bibitem{esteller} R. Esteller, J. Echauz, T. Tcheng, B. Litt and B. Pless, ``Line length: an efficient feature for seizure onset detection,'' in \emph{Proc.\ IEEE EMBS}, 2001, pp.~1707--1710.
+\bibitem{esteller} R. Esteller, J. Echauz, T. Tcheng, B. Litt and B. Pless, ``Line length: an efficient feature for seizure onset detection,'' in \emph{Proc.\ 23rd Annu.\ Int.\ Conf.\ IEEE Eng.\ Med.\ Biol.\ Soc.\ (EMBS)}, 2001, pp.~1707--1710.
 \bibitem{inouye} T. Inouye \emph{et al.}, ``Quantification of EEG irregularity by use of the entropy of the power spectrum,'' \emph{Electroencephalogr.\ Clin.\ Neurophysiol.}, vol.~79, no.~3, pp.~204--210, 1991.
 \bibitem{mannwhitney} H. B. Mann and D. R. Whitney, ``On a test of whether one of two random variables is stochastically larger than the other,'' \emph{Ann.\ Math.\ Stat.}, vol.~18, no.~1, pp.~50--60, 1947.
 \bibitem{hanley} J. A. Hanley and B. J. McNeil, ``The meaning and use of the area under a receiver operating characteristic (ROC) curve,'' \emph{Radiology}, vol.~143, no.~1, pp.~29--36, 1982.
@@ -542,10 +533,10 @@ Python 3.10.22, NumPy 2.2.5, SciPy 1.15.3, pandas 2.3.3, MNE-Python 1.12.1, scik
 \bibitem{akaike} H. Akaike, ``A new look at the statistical model identification,'' \emph{IEEE Trans.\ Autom.\ Control}, vol.~19, no.~6, pp.~716--723, 1974.
 \bibitem{schwarz} G. Schwarz, ``Estimating the dimension of a model,'' \emph{Ann.\ Stat.}, vol.~6, no.~2, pp.~461--464, 1978.
 \bibitem{fawcett} T. Fawcett, ``An introduction to ROC analysis,'' \emph{Pattern Recognit.\ Lett.}, vol.~27, no.~8, pp.~861--874, 2006.
-\bibitem{varma} S. Varma and R. Simon, ``Bias in error estimation when using cross-validation for model selection,'' \emph{BMC Bioinformatics}, vol.~7, art.~91, 2006.
+\bibitem{varma} S. Varma and R. Simon, ``Bias in error estimation when using cross-validation for model selection,'' \emph{BMC Bioinformatics}, vol.~7, Art. no.~91, 2006.
 \bibitem{efron} B. Efron and R. J. Tibshirani, \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993.
 \bibitem{wilson} E. B. Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{J. Am.\ Stat.\ Assoc.}, vol.~22, no.~158, pp.~209--212, 1927.
-\bibitem{mne} A. Gramfort \emph{et al.}, ``MEG and EEG data analysis with MNE-Python,'' \emph{Front.\ Neurosci.}, vol.~7, art.~267, 2013.
+\bibitem{mne} A. Gramfort \emph{et al.}, ``MEG and EEG data analysis with MNE-Python,'' \emph{Front.\ Neurosci.}, vol.~7, Art. no.~267, 2013.
 \end{thebibliography}
 
 \end{document}
